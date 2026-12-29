@@ -63,16 +63,25 @@ String eventTitleIn(GroupEvent event, String language) {
 /// The language the language page starts on: the link's, then the phone's
 /// when [event] has it, then the event's own, then English. Without an event
 /// the phone's language when the app has it.
+///
+/// An app that starts in another language than English ([defaultLanguage])
+/// starts on that one, whatever the phone's, unless [event] lacks it.
 String preselectedLanguage({
   required Iterable<String> offered,
   required Locale phoneLocale,
   GroupEvent? event,
   String? linkLanguage,
+  String defaultLanguage = AppConfig.englishLanguageCode,
 }) {
   final fromLink = _matching(linkLanguage, offered);
   if (fromLink != null) return fromLink;
   final english =
       _matching(AppConfig.englishLanguageCode, offered) ?? offered.first;
+  final own = _matching(defaultLanguage, offered) ?? english;
+  if (own != english &&
+      (event == null || eventLanguages(event, offered).contains(own))) {
+    return own;
+  }
 
   final phone = _phoneLanguages(phoneLocale);
   if (event == null) {

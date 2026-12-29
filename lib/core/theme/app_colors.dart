@@ -116,7 +116,10 @@ class AppColors {
   // ============ Blue Colors ============
   static const Color blue = Color(0xFF0C53C5); // Light mode
   static const Color blueDark = Color(0xFF8CB5F8); // Dark mode
-  static const Color brandblue = Color(0xFF3382FD);
+
+  /// Onboarding's buttons, switches and the streak: blue for WeBuddhist; each
+  /// brand sets its own.
+  static const Color brandblue = Color(Brand.colorAction);
 
   /// My Practices card: deep plum for WeBuddhist (Figma
   /// `buttons/active-secondary`); each brand sets its own.

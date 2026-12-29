@@ -39,4 +39,14 @@ void main() {
       greaterThanOrEqualTo(4.5),
     );
   });
+
+  test('the action colour can be seen on black and white', () {
+    for (final background in [AppColors.backgroundDark, Colors.white]) {
+      expect(
+        _contrast(AppColors.brandblue, background),
+        greaterThanOrEqualTo(3),
+        reason: 'on $background',
+      );
+    }
+  });
 }

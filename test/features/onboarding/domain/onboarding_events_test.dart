@@ -126,5 +126,22 @@ void main() {
         'zh-Hans',
       );
     });
+
+    test("is the app's own when it doesn't start in English", () {
+      String own(Locale phone, {GroupEvent? event, String? link}) =>
+          preselectedLanguage(
+            offered: _offered,
+            phoneLocale: phone,
+            event: event,
+            linkLanguage: link,
+            defaultLanguage: 'zh',
+          );
+      expect(own(const Locale('en')), 'zh');
+      expect(own(const Locale('en'), event: monlam), 'zh');
+      expect(own(const Locale('en'), link: 'bo'), 'bo');
+      // An event without it keeps to the phone's and its own languages.
+      final hindi = _event('e', titles: {'HI': 'x'});
+      expect(own(const Locale('en'), event: hindi), 'hi');
+    });
   });
 }

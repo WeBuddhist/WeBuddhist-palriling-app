@@ -131,6 +131,13 @@ abstract final class Brand {
     defaultValue: 0xFF4D183B,
   );
 
+  /// Onboarding's buttons and choices, the Me log-in button, switches and the
+  /// streak, in both themes. White text sits on it.
+  static const int colorAction = int.fromEnvironment(
+    'BRAND_COLOR_ACTION',
+    defaultValue: 0xFF3382FD,
+  );
+
   // ============ Corner radii ============
   static const int radiusCard = int.fromEnvironment(
     'BRAND_RADIUS_CARD',
@@ -301,6 +308,7 @@ abstract final class Brand {
     'BRAND_COLOR_DARK_PRIMARY': colorDarkPrimary,
     'BRAND_COLOR_DARK_ACCENT': colorDarkAccent,
     'BRAND_COLOR_PRACTICE_CARD': colorPracticeCard,
+    'BRAND_COLOR_ACTION': colorAction,
     'BRAND_RADIUS_CARD': radiusCard,
     'BRAND_RADIUS_BUTTON': radiusButton,
     'BRAND_RADIUS_INPUT': radiusInput,

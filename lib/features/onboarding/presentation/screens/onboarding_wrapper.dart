@@ -241,6 +241,7 @@ class _OnboardingWrapperState extends ConsumerState<OnboardingWrapper> {
     phoneLocale: WidgetsBinding.instance.platformDispatcher.locale,
     event: _event,
     linkLanguage: _linkLanguage,
+    defaultLanguage: Brand.defaultLanguage,
   );
 
   /// Makes [event] the one onboarding is for, or none, and checks what goes

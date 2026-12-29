@@ -30,6 +30,7 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 | `BRAND_COLOR_DARK_PRIMARY` | The dark theme's main colour: button fills, links and selected items. A deep brand colour needs a lighter shade here, and in `_PRIMARY_LIGHT` (the dark theme's text buttons), to be seen on black; white text sits on it |
 | `BRAND_COLOR_DARK_ACCENT` | The accent on dark backgrounds: progress bars, dots and small icons |
 | `BRAND_COLOR_PRACTICE_CARD` | The My practices card on Home and Practice, in both themes; white text sits on it |
+| `BRAND_COLOR_ACTION` | Onboarding's buttons and choices, the Me log-in button, switches and the streak, in both themes; white text sits on it, and it must show on black and on white |
 | `BRAND_RADIUS_CARD`, `_BUTTON`, `_INPUT`, `_CHIP` | Corner radii in points, whole numbers; snack bars use the chip radius |
 | `BRAND_TEXT_SIZE_*` | The nine text sizes, from caption to display, whole numbers |
 | `BRAND_FONT_UI`, `BRAND_FONT_CONTENT` | Latin interface and reading fonts, as Google Fonts names; a name Google Fonts doesn't have falls back to Inter. Tibetan, Chinese and Devanagari fonts don't change |
