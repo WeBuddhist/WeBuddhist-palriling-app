@@ -381,7 +381,9 @@ class _DurationMenu extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 16,
                           color: days == selectedDays
-                              ? AppColors.primary
+                              ? (isDark
+                                    ? AppColors.darkAccent
+                                    : AppColors.primary)
                               : (isDark
                                     ? AppColors.textPrimaryDark
                                     : AppColors.textPrimary),
@@ -392,9 +394,11 @@ class _DurationMenu extends StatelessWidget {
                       ),
                     ),
                     if (days == selectedDays)
-                      const Icon(
+                      Icon(
                         Icons.check,
-                        color: AppColors.primary,
+                        color: isDark
+                            ? AppColors.darkAccent
+                            : AppColors.primary,
                         size: 20,
                       ),
                   ],

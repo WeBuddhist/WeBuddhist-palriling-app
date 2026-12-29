@@ -628,7 +628,7 @@ class _HeartBurstViewState extends State<_HeartBurstView>
           child: const Icon(
             AppAssets.heartFill,
             size: _size,
-            color: AppColors.primary,
+            color: AppColors.darkAccent,
             shadows: [Shadow(color: Color(0x40000000), blurRadius: 12)],
           ),
         ),

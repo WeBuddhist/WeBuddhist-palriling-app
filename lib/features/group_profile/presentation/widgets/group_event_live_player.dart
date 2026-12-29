@@ -483,8 +483,8 @@ class _GroupEventLivePlayerState extends State<GroupEventLivePlayer> {
   static const _liveEdgeTolerance = Duration(seconds: 20);
   static const _switchTimeoutDuration = Duration(seconds: 10);
   static const _progressColors = ProgressBarColors(
-    playedColor: AppColors.primary,
-    handleColor: AppColors.primary,
+    playedColor: AppColors.darkAccent,
+    handleColor: AppColors.darkAccent,
   );
 
   // YouTube's own live timeline: seekable window and live-head flag.
@@ -1046,7 +1046,7 @@ player.playVideo();
         controller: _controller,
         width: width,
         thumbnail: _buildCover(),
-        progressIndicatorColor: AppColors.primary,
+        progressIndicatorColor: AppColors.darkAccent,
         progressColors: _progressColors,
         showVideoProgressIndicator: true,
         bottomActions: _bottomActions(),
@@ -1321,7 +1321,7 @@ class _LiveBarPainter extends CustomPainter {
       ..strokeWidth = thickness
       ..strokeCap = StrokeCap.round;
     final played = Paint()
-      ..color = AppColors.primary
+      ..color = AppColors.darkAccent
       ..strokeWidth = thickness
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(Offset(0, centerY), Offset(size.width, centerY), track);
@@ -1329,7 +1329,7 @@ class _LiveBarPainter extends CustomPainter {
     canvas.drawCircle(
       Offset(playedX, centerY),
       dragging ? 9 : 7,
-      Paint()..color = AppColors.primary,
+      Paint()..color = AppColors.darkAccent,
     );
   }
 
@@ -1483,7 +1483,7 @@ class _LiveChip extends StatelessWidget {
               height: 7,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: atLiveEdge ? AppColors.primary : AppColors.grey500,
+                color: atLiveEdge ? AppColors.darkAccent : AppColors.grey500,
               ),
             ),
             const SizedBox(width: 6),

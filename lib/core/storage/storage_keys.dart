@@ -95,6 +95,14 @@ class StorageKeys {
   /// The viewer's birthday (`yyyy-MM-dd`), suffixed with their user id.
   static const String calendarBirthday = 'calendar_birthday';
 
+  /// The user's private aspirations, one list per account.
+  static String aspirationsFor(String? userId) =>
+      'aspirations_${userId ?? 'guest'}';
+
+  /// The practices ticked off each day, one log per account.
+  static String dailyCheckFor(String? userId) =>
+      'daily_check_${userId ?? 'guest'}';
+
   /// Onboarding data JSON
   static const String onboardingData = 'onboarding_data';
 

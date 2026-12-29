@@ -33,6 +33,10 @@ abstract final class Brand {
     defaultValue: 'assets/images/webuddhist_logo.png',
   );
 
+  /// The ID of the community's own space on the server, where its events,
+  /// introduction and links are managed. Empty until the space exists.
+  static const String spaceId = String.fromEnvironment('BRAND_SPACE_ID');
+
   /// Interface languages, comma-separated language tags.
   static const String languagesSetting = String.fromEnvironment(
     'BRAND_LANGUAGES',
@@ -64,15 +68,11 @@ abstract final class Brand {
   static String displayName(String translatedTitle) =>
       id == 'webuddhist' ? translatedTitle : appName;
 
-  /// The language a fresh install starts in: English when this brand offers
-  /// it, else the first language it lists.
-  static final String defaultLanguage =
-      offersLanguage('en')
-          ? 'en'
-          : languagesSetting
-              .split(',')
-              .map((code) => code.trim())
-              .firstWhere((code) => code.isNotEmpty, orElse: () => 'en');
+  /// The language a fresh install starts in: the first one the brand lists.
+  static final String defaultLanguage = languagesSetting
+      .split(',')
+      .map((code) => code.trim())
+      .firstWhere((code) => code.isNotEmpty, orElse: () => 'en');
 
   /// [items] without the languages this brand left out, in their order.
   static List<T> filterLanguages<T>(
@@ -111,6 +111,24 @@ abstract final class Brand {
   static const int colorSurfaceLight = int.fromEnvironment(
     'BRAND_COLOR_SURFACE_LIGHT',
     defaultValue: 0xFFFBF9F4,
+  );
+
+  /// The dark theme's main colour: button fills, links and selected items.
+  static const int colorDarkPrimary = int.fromEnvironment(
+    'BRAND_COLOR_DARK_PRIMARY',
+    defaultValue: 0xFFAF3032,
+  );
+
+  /// The dark theme's accent: progress bars, dots and small icons.
+  static const int colorDarkAccent = int.fromEnvironment(
+    'BRAND_COLOR_DARK_ACCENT',
+    defaultValue: 0xFFE94043,
+  );
+
+  /// The My practices card, in both themes. White text sits on it.
+  static const int colorPracticeCard = int.fromEnvironment(
+    'BRAND_COLOR_PRACTICE_CARD',
+    defaultValue: 0xFF4D183B,
   );
 
   // ============ Corner radii ============
@@ -229,6 +247,21 @@ abstract final class Brand {
     defaultValue: true,
   );
 
+  /// The Events page: the community's upcoming and past events.
+  static const bool featureEvents = bool.fromEnvironment(
+    'BRAND_FEATURE_EVENTS',
+  );
+
+  /// Ticking off each practice of the day in My practices, and its history.
+  static const bool featureDailyCheck = bool.fromEnvironment(
+    'BRAND_FEATURE_DAILY_CHECK',
+  );
+
+  /// Private aspirations, kept on the device.
+  static const bool featureAspirations = bool.fromEnvironment(
+    'BRAND_FEATURE_ASPIRATIONS',
+  );
+
   static bool isEnabled(BrandFeature feature) => switch (feature) {
     BrandFeature.connect => featureConnect,
     BrandFeature.spaces => featureSpaces,
@@ -242,6 +275,9 @@ abstract final class Brand {
     BrandFeature.timer => featureTimer,
     BrandFeature.poems => featurePoems,
     BrandFeature.learn => featureLearn,
+    BrandFeature.events => featureEvents,
+    BrandFeature.dailyCheck => featureDailyCheck,
+    BrandFeature.aspirations => featureAspirations,
   };
 
   /// Every setting by its key, as compiled into this build. Tests compare it
@@ -254,6 +290,7 @@ abstract final class Brand {
     'BRAND_WORDMARK_SECOND': wordmarkSecond,
     'BRAND_LOGO_ASSET': logoAsset,
     'BRAND_LANGUAGES': languagesSetting,
+    'BRAND_SPACE_ID': spaceId,
     'BRAND_COLOR_PRIMARY': colorPrimary,
     'BRAND_COLOR_PRIMARY_LIGHT': colorPrimaryLight,
     'BRAND_COLOR_PRIMARY_DARK': colorPrimaryDark,
@@ -261,6 +298,9 @@ abstract final class Brand {
     'BRAND_COLOR_PRIMARY_CONTAINER': colorPrimaryContainer,
     'BRAND_COLOR_PRIMARY_SURFACE': colorPrimarySurface,
     'BRAND_COLOR_SURFACE_LIGHT': colorSurfaceLight,
+    'BRAND_COLOR_DARK_PRIMARY': colorDarkPrimary,
+    'BRAND_COLOR_DARK_ACCENT': colorDarkAccent,
+    'BRAND_COLOR_PRACTICE_CARD': colorPracticeCard,
     'BRAND_RADIUS_CARD': radiusCard,
     'BRAND_RADIUS_BUTTON': radiusButton,
     'BRAND_RADIUS_INPUT': radiusInput,
@@ -288,6 +328,9 @@ abstract final class Brand {
     'BRAND_FEATURE_TIMER': featureTimer,
     'BRAND_FEATURE_POEMS': featurePoems,
     'BRAND_FEATURE_LEARN': featureLearn,
+    'BRAND_FEATURE_EVENTS': featureEvents,
+    'BRAND_FEATURE_DAILY_CHECK': featureDailyCheck,
+    'BRAND_FEATURE_ASPIRATIONS': featureAspirations,
   };
 }
 
@@ -307,4 +350,7 @@ enum BrandFeature {
   timer,
   poems,
   learn,
+  events,
+  dailyCheck,
+  aspirations,
 }

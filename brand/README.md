@@ -23,9 +23,13 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 | `BRAND_PACKAGE_NAME` | The Android package name, which the Play Store and Firebase use to tell apps apart |
 | `BRAND_WORDMARK_FIRST`, `BRAND_WORDMARK_SECOND` | The two words of the splash screen wordmark; the second may be empty |
 | `BRAND_LOGO_ASSET` | The logo image, in a folder `pubspec.yaml` lists under `assets:` ([Images](#images)). Empty: the app's first letter in a circle |
-| `BRAND_LANGUAGES` | Interface languages, comma-separated: any of `en,zh,zh-Hans,bo,hi,mr,mn,ne,th,my,vi,si,it` |
+| `BRAND_LANGUAGES` | Interface languages, comma-separated, the one a new install starts in first: any of `en,zh,zh-Hans,bo,hi,mr,mn,ne,th,my,vi,si,it` |
+| `BRAND_SPACE_ID` | The ID of the community's own space on the server. Its events fill the Events page, and Me links to its page. Empty until the space exists: Events then lists the events of the spaces a member joined |
 | `BRAND_COLOR_PRIMARY` … `_PRIMARY_SURFACE` | The main colour and its shades: light (20% white), dark (25% black), darkest (42% black), container (90% white), surface (95% white) |
 | `BRAND_COLOR_SURFACE_LIGHT` | The light theme's background |
+| `BRAND_COLOR_DARK_PRIMARY` | The dark theme's main colour: button fills, links and selected items. A deep brand colour needs a lighter shade here, and in `_PRIMARY_LIGHT` (the dark theme's text buttons), to be seen on black; white text sits on it |
+| `BRAND_COLOR_DARK_ACCENT` | The accent on dark backgrounds: progress bars, dots and small icons |
+| `BRAND_COLOR_PRACTICE_CARD` | The My practices card on Home and Practice, in both themes; white text sits on it |
 | `BRAND_RADIUS_CARD`, `_BUTTON`, `_INPUT`, `_CHIP` | Corner radii in points, whole numbers; snack bars use the chip radius |
 | `BRAND_TEXT_SIZE_*` | The nine text sizes, from caption to display, whole numbers |
 | `BRAND_FONT_UI`, `BRAND_FONT_CONTENT` | Latin interface and reading fonts, as Google Fonts names; a name Google Fonts doesn't have falls back to Inter. Tibetan, Chinese and Devanagari fonts don't change |
@@ -35,9 +39,12 @@ All keys are flat in `brand.json`. Text and colours are JSON strings, colours as
 - **App icon:** the images in `brand/<app-id>/icon/` and their settings in `brand/<app-id>/flutter_launcher_icons.yaml`. Regenerate with `dart run flutter_launcher_icons -f brand/<app-id>/flutter_launcher_icons.yaml`. WeBuddhist's settings are in `brand/webuddhist/`; its images stay in `assets/launcher/`.
 - **Logo and other images:** a community app keeps its own in `brand/<app-id>/assets/`, which its `pubspec.yaml` lists; `dart run tool/brand.dart new` adds the folder and the line. WeBuddhist's stay in `assets/images/`.
 
+## Releasing
+`BRAND` in `.github/workflows/release-prod.yml` names the brand a repo releases; each community app sets its own ID there. The Android build takes its name and package name from that brand's `brand.json`, and needs the app's own signing key and Google Play secrets. The iOS and web jobs run for WeBuddhist only.
+
 ## Feature switches
 A switch that's `false` removes the feature's own ways in: its tabs, tiles, buttons and menu rows. A link or notification into it opens Home. Other features' flows still open it (a plan task still opens the timer), so nothing breaks halfway. Its code stays in the build.
 
-Switches: `CONNECT`, `SPACES`, `PRACTICE`, `PLANS`, `READER`, `CHAT`, `PRAYER_REQUESTS`, `MALA`, `CALENDAR`, `TIMER`, `POEMS`, `LEARN`. Sign-in, onboarding, notifications, Home and Me have none.
+Switches: `CONNECT`, `SPACES`, `PRACTICE`, `PLANS`, `READER`, `CHAT`, `PRAYER_REQUESTS`, `MALA`, `CALENDAR`, `TIMER`, `POEMS`, `LEARN`, and three that are off in WeBuddhist: `EVENTS` (a page of the community's upcoming and past events), `DAILY_CHECK` (ticking off each practice of the day, with a history, kept on the device) and `ASPIRATIONS` (private wishes, kept on the device). Sign-in, onboarding, notifications, Home and Me have none.
 
 A new feature in a community app goes behind a new switch, off for `webuddhist` and `template`, so it can be offered to the mother app.

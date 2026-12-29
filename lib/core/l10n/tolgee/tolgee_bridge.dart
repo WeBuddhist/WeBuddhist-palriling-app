@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:intl/intl.dart' show Intl, NumberFormat;
 import 'package:intl/message_format.dart';
 
+import 'package:flutter_pecha/core/brand/brand.dart';
+
 import 'tolgee_locale_map.dart';
 
 /// Runtime lookup layer sitting between the generated `AppLocalizations`
@@ -60,7 +62,39 @@ class TolgeeBridge {
 
   /// Resolves a translation with no placeholders.
   static String get(String localeName, String key, String Function() fallback) {
-    return _raw(localeName, key) ?? fallback();
+    return branded(key, _raw(localeName, key) ?? fallback());
+  }
+
+  /// Texts about WeBuddhist itself, true in every app: the shared account,
+  /// the team that answers, and who can see something on the server.
+  static const Set<String> _aboutWeBuddhist = {
+    'delete_account_description',
+    'delete_account_confirm_message',
+    'email_login_subtitle',
+    'help_contact_footer',
+    'help_contact_sent_body',
+    'help_contact_sent_body_named',
+    'space_mala_request_banner_title',
+    'chant_book_status_everyone_note',
+    'chant_book_visible_everyone_toast',
+  };
+
+  /// [text] with the app's own name where it says WeBuddhist. The apps share
+  /// one set of translations. A text whose [args] name WeBuddhist, such as a
+  /// space's name, is left alone.
+  static String branded(
+    String key,
+    String text, {
+    Map<String, Object> args = const {},
+    String brandId = Brand.id,
+    String appName = Brand.appName,
+  }) {
+    if (brandId == 'webuddhist' ||
+        _aboutWeBuddhist.contains(key) ||
+        args.values.any((value) => '$value'.contains('WeBuddhist'))) {
+      return text;
+    }
+    return text.replaceAll('WeBuddhist', appName);
   }
 
   /// Resolves a translation containing ICU placeholders or plurals.
@@ -69,6 +103,13 @@ class TolgeeBridge {
   /// formatted, which guards against a malformed ICU message published in
   /// Tolgee taking down a screen.
   static String format(
+    String localeName,
+    String key,
+    Map<String, Object> args,
+    String Function() fallback,
+  ) => branded(key, _format(localeName, key, args, fallback), args: args);
+
+  static String _format(
     String localeName,
     String key,
     Map<String, Object> args,

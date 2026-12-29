@@ -655,10 +655,10 @@ class _VenueCard extends StatelessWidget {
                 color: isDark ? AppColors.surfaceDark : AppColors.grey100,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(
+              child: Icon(
                 AppAssets.mapPinFill,
                 size: 28,
-                color: AppColors.primaryDark,
+                color: isDark ? AppColors.darkPrimary : AppColors.primaryDark,
               ),
             ),
             const SizedBox(width: 12),

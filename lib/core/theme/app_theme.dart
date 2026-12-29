@@ -233,10 +233,10 @@ class AppTheme {
 
       // Color scheme based on Figma dark mode design
       colorScheme: const ColorScheme.dark(
-        primary: AppColors.primaryDark, // Use darker primary for dark mode
+        primary: AppColors.darkPrimary,
         onPrimary: AppColors.onPrimary,
         primaryContainer: AppColors.primaryDarkest,
-        secondary: AppColors.primaryDark,
+        secondary: AppColors.darkPrimary,
         onSecondary: AppColors.onPrimary,
         error: AppColors.error,
         surface: AppColors.surfaceDark,
@@ -350,7 +350,7 @@ class AppTheme {
       // Elevated buttons
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryDark, // Darker in dark mode
+          backgroundColor: AppColors.darkPrimary,
           foregroundColor: AppColors.onPrimary,
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
@@ -373,7 +373,7 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primaryLight,
-          side: const BorderSide(color: AppColors.primaryDark, width: 1),
+          side: const BorderSide(color: AppColors.darkPrimary, width: 1),
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(Brand.radiusButton * 1.0),
@@ -384,7 +384,7 @@ class AppTheme {
 
       // Floating action button
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: AppColors.primaryDark,
+        backgroundColor: AppColors.darkPrimary,
         foregroundColor: AppColors.onPrimary,
         elevation: 2,
       ),
@@ -398,7 +398,7 @@ class AppTheme {
       // Chip theme
       chipTheme: ChipThemeData(
         backgroundColor: AppColors.surfaceVariantDark,
-        selectedColor: AppColors.primaryDark,
+        selectedColor: AppColors.darkPrimary,
         labelStyle: const TextStyle(
           color: AppColors.textPrimaryDark,
           fontSize: 12,

@@ -6325,4 +6325,75 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onboarding_event_over => 'Questo evento è terminato.';
+
+  @override
+  String get events_upcoming => 'Upcoming';
+
+  @override
+  String get events_past => 'Past';
+
+  @override
+  String get events_past_empty => 'No past events';
+
+  @override
+  String community_about(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String daily_check_today(int done, int total) {
+    return 'Today: $done of $total done';
+  }
+
+  @override
+  String get daily_check_mark => 'Mark as done';
+
+  @override
+  String get daily_check_unmark => 'Mark as not done';
+
+  @override
+  String get daily_check_history => 'Practice history';
+
+  @override
+  String get daily_check_days => 'Days practised';
+
+  @override
+  String get daily_check_full_days => 'Days with everything done';
+
+  @override
+  String get daily_check_total => 'Practices done';
+
+  @override
+  String get daily_check_note => 'Kept on this phone only';
+
+  @override
+  String get aspirations_title => 'Aspirations';
+
+  @override
+  String get aspirations_note =>
+      'Only you can see these. They are kept on this phone.';
+
+  @override
+  String get aspirations_empty => 'No aspirations yet';
+
+  @override
+  String get aspirations_new => 'New aspiration';
+
+  @override
+  String get aspirations_edit => 'Edit aspiration';
+
+  @override
+  String get aspirations_hint => 'Write your aspiration';
+
+  @override
+  String get aspirations_fulfilled => 'Fulfilled';
+
+  @override
+  String get aspirations_mark => 'Mark as fulfilled';
+
+  @override
+  String get aspirations_unmark => 'Mark as not fulfilled';
+
+  @override
+  String get aspirations_delete_confirm => 'Delete this aspiration?';
 }

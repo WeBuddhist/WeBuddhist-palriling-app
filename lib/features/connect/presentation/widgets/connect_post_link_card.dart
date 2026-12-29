@@ -153,10 +153,10 @@ class _YoutubeBody extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(
+                  Icon(
                     AppAssets.youtube,
                     size: 16,
-                    color: AppColors.primary,
+                    color: isDark ? AppColors.darkAccent : AppColors.primary,
                   ),
                   const SizedBox(width: 6),
                   Text(

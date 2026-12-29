@@ -1,5 +1,6 @@
 library;
 
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/constants/app_config.dart';
 import 'package:flutter_pecha/core/services/share_url/share_url_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,7 +12,12 @@ class AppShareService {
   final ShareUrlService _shareUrlService;
 
   Future<String> buildShareMessage(String localizedMessage) async {
-    final link = await _shareUrlService.shorten(AppConfig.airbridgeTrackingLink);
+    // The tracking link installs WeBuddhist, so a community app shares its own
+    // store page.
+    final link =
+        Brand.id == 'webuddhist'
+            ? await _shareUrlService.shorten(AppConfig.airbridgeTrackingLink)
+            : AppConfig.playStoreUrl;
     return '$localizedMessage\n\n$link';
   }
 }

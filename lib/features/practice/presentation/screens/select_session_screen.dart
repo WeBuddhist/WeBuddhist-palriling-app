@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
@@ -35,7 +36,11 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 final _logger = AppLogger('SelectSessionScreen');
 
-/// Session picker with four tabs: Plans · Chants · Malas · Timers.
+/// The picker's tabs, in order.
+enum _PickerTab { plans, chants, malas, timers }
+
+/// Session picker with four tabs: Plans · Chants · Malas · Timers, without
+/// those of features the brand has off.
 /// Returns a [SessionSelection] subtype that [EditRoutineScreen] dispatches on.
 class SelectSessionScreen extends ConsumerStatefulWidget {
   const SelectSessionScreen({super.key});
@@ -47,7 +52,16 @@ class SelectSessionScreen extends ConsumerStatefulWidget {
 
 class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
     with SingleTickerProviderStateMixin {
+  static const List<_PickerTab> _tabs = [
+    if (Brand.featurePlans) _PickerTab.plans,
+    _PickerTab.chants,
+    if (Brand.featureMala) _PickerTab.malas,
+    if (Brand.featureTimer) _PickerTab.timers,
+  ];
+
   late TabController _tabController;
+
+  _PickerTab get _activeTab => _tabs[_tabController.index];
   final ScrollController _plansScrollController = ScrollController();
   final ScrollController _chantsScrollController = ScrollController();
 
@@ -62,17 +76,12 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
   SeriesSearchNotifier? _seriesSearchNotifier;
   AccumulationSearchNotifier? _accumulationSearchNotifier;
 
-  final Map<int, String> _queriesByTab = {
-    0: '', // Plans/Series
-    1: '', // Chants
-    2: '', // Malas
-    3: '', // Timers
-  };
+  final Map<_PickerTab, String> _queriesByTab = {};
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: _tabs.length, vsync: this);
     _tabController.addListener(_onTabChanged);
     _plansScrollController.addListener(_onPlansScroll);
     _chantsScrollController.addListener(_onChantsScroll);
@@ -138,7 +147,7 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
     if (_tabController.indexIsChanging) return;
     if (!_isSearching) return;
 
-    final activeTab = _tabController.index;
+    final activeTab = _activeTab;
     final tabQuery = _queriesByTab[activeTab] ?? '';
 
     _searchController.value = _searchController.value.copyWith(
@@ -148,17 +157,17 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
   }
 
   void _onSearchChanged(String query) {
-    final activeTab = _tabController.index;
+    final activeTab = _activeTab;
     _queriesByTab[activeTab] = query;
 
     final languageCode = ref.read(contentLanguageProvider);
-    if (activeTab == 0) {
+    if (activeTab == _PickerTab.plans) {
       _seriesSearch().search(query);
-    } else if (activeTab == 1) {
+    } else if (activeTab == _PickerTab.chants) {
       ref
           .read(practiceRecitationSearchProvider(languageCode).notifier)
           .search(query);
-    } else if (activeTab == 2) {
+    } else if (activeTab == _PickerTab.malas) {
       _accumulationSearchNotifier ??= ref.read(
         accumulationSearchProvider.notifier,
       );
@@ -176,18 +185,18 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
   }
 
   void _closeSearch() {
-    final activeTab = _tabController.index;
+    final activeTab = _activeTab;
     _queriesByTab[activeTab] = '';
     _searchController.clear();
 
     // Only clear searches that were started; reading a search provider just
     // to clear it would create it (and its Dio) for nothing.
     final languageCode = ref.read(contentLanguageProvider);
-    if (activeTab == 0) {
+    if (activeTab == _PickerTab.plans) {
       _seriesSearchNotifier?.clear();
-    } else if (activeTab == 1) {
+    } else if (activeTab == _PickerTab.chants) {
       ref.read(practiceRecitationSearchProvider(languageCode).notifier).clear();
-    } else if (activeTab == 2) {
+    } else if (activeTab == _PickerTab.malas) {
       _accumulationSearchNotifier?.clear();
     }
 
@@ -222,11 +231,11 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
   }
 
   String _searchHint(AppLocalizations localizations) {
-    return switch (_tabController.index) {
-      0 => localizations.session_search_plans_hint,
-      1 => localizations.session_search_chants_hint,
-      2 => localizations.session_search_malas_hint,
-      _ => localizations.session_search_timers_hint,
+    return switch (_activeTab) {
+      _PickerTab.plans => localizations.session_search_plans_hint,
+      _PickerTab.chants => localizations.session_search_chants_hint,
+      _PickerTab.malas => localizations.session_search_malas_hint,
+      _PickerTab.timers => localizations.session_search_timers_hint,
     };
   }
 
@@ -302,27 +311,36 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
   }
 
   Widget _buildSearchResults() {
-    final query = _queriesByTab[_tabController.index] ?? '';
+    final query = _queriesByTab[_activeTab] ?? '';
     if (query.trim().isEmpty) {
       return const SizedBox.shrink();
     }
+    return _buildTab(_activeTab, searchQuery: query);
+  }
 
-    return switch (_tabController.index) {
-      0 => _PlansTab(
+  Widget _buildTab(_PickerTab tab, {String searchQuery = ''}) {
+    return switch (tab) {
+      _PickerTab.plans => _PlansTab(
         scrollController: _plansScrollController,
         enrollingItemId: _enrollingItemId,
         onSeriesSelected: _onSeriesSelected,
-        searchQuery: query,
+        searchQuery: searchQuery,
       ),
-      1 => _ChantsTab(
+      _PickerTab.chants => _ChantsTab(
         scrollController: _chantsScrollController,
         enrollingItemId: _enrollingItemId,
         onRecitationSelected: _onRecitationSelected,
         onCollectionSelected: _onCollectionSelected,
-        searchQuery: query,
+        searchQuery: searchQuery,
       ),
-      2 => _MalasTab(onMantraSelected: _onMantraSelected, searchQuery: query),
-      _ => _TimersTab(onTimerSelected: _onTimerSelected, searchQuery: query),
+      _PickerTab.malas => _MalasTab(
+        onMantraSelected: _onMantraSelected,
+        searchQuery: searchQuery,
+      ),
+      _PickerTab.timers => _TimersTab(
+        onTimerSelected: _onTimerSelected,
+        searchQuery: searchQuery,
+      ),
     };
   }
 
@@ -360,10 +378,15 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
                 bottom: TabBar(
                   controller: _tabController,
                   tabs: [
-                    Tab(text: localizations.home_shortcut_plans),
-                    Tab(text: localizations.home_chants),
-                    Tab(text: localizations.session_mala),
-                    Tab(text: localizations.home_timer),
+                    for (final tab in _tabs)
+                      Tab(
+                        text: switch (tab) {
+                          _PickerTab.plans => localizations.home_shortcut_plans,
+                          _PickerTab.chants => localizations.home_chants,
+                          _PickerTab.malas => localizations.session_mala,
+                          _PickerTab.timers => localizations.home_timer,
+                        },
+                      ),
                   ],
                   labelStyle: context.tabLabelStyle(
                     const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
@@ -403,29 +426,7 @@ class _SelectSessionScreenState extends ConsumerState<SelectSessionScreen>
                 children: [
                   TabBarView(
                     controller: _tabController,
-                    children: [
-                      _PlansTab(
-                        scrollController: _plansScrollController,
-                        enrollingItemId: _enrollingItemId,
-                        onSeriesSelected: _onSeriesSelected,
-                        searchQuery: '',
-                      ),
-                      _ChantsTab(
-                        scrollController: _chantsScrollController,
-                        enrollingItemId: _enrollingItemId,
-                        onRecitationSelected: _onRecitationSelected,
-                        onCollectionSelected: _onCollectionSelected,
-                        searchQuery: '',
-                      ),
-                      _MalasTab(
-                        onMantraSelected: _onMantraSelected,
-                        searchQuery: '',
-                      ),
-                      _TimersTab(
-                        onTimerSelected: _onTimerSelected,
-                        searchQuery: '',
-                      ),
-                    ],
+                    children: [for (final tab in _tabs) _buildTab(tab)],
                   ),
                   _isSearching
                       ? _buildSearchResults()

@@ -1,15 +1,17 @@
 name: 🤖 Build & Distribute Android
 
 # Reusable workflow. Called by release-prod.yml.
-# Builds a signed AAB of org.pecha.app (flavor prod) for one server and
+# Builds a signed AAB of one brand's app (flavor prod) for one server and
 # (optionally) uploads it to the given Google Play track. Every build is the
-# same app; the server is picked by the entry file lib/main_<server>.dart
+# same app; its name and package name come from brand/<brand>/brand.json, and
+# the server is picked by the entry file lib/main_<server>.dart
 # (see ci/scripts/create_env_files.sh). Android signing reuses the CM_* env vars
 # that android/app/build.gradle.kts already reads in CI mode.
 
 on:
   workflow_call:
     inputs:
+      brand:           { required: true,  type: string }   # folder in brand/
       server:          { required: true,  type: string }   # dev | staging (= testing) | prod
       ref:             { required: true,  type: string }   # commit to build
       version_name:    { required: true,  type: string }   # X.Y.Z
@@ -24,7 +26,6 @@ permissions:
 
 env:
   FLAVOR: prod
-  PACKAGE_NAME: org.pecha.app
 
 jobs:
   android:
@@ -37,6 +38,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
+
+      # Sets BRAND_FILE, APP_NAME and PACKAGE_NAME for the steps below.
+      - name: 🎨 Read the brand
+        env:
+          BRAND: ${{ inputs.brand }}
+        run: |
+          set -euo pipefail
+          settings="$(bash ci/scripts/read_brand.sh "$BRAND")"
+          printf '%s\n' "$settings" | tee -a "$GITHUB_ENV"
 
       - name: ☕ Set up JDK 17
         uses: actions/setup-java@v4
@@ -112,7 +122,20 @@ jobs:
           echo "Building $PACKAGE_NAME $VERSION_NAME (+$BUILD_NUMBER) for the $SERVER server"
           flutter build appbundle --release \
             --flavor "$FLAVOR" -t "lib/main_${SERVER}.dart" \
+            --dart-define-from-file="$BRAND_FILE" \
             --build-name "$VERSION_NAME" --build-number "$BUILD_NUMBER"
+
+      # Before anything is uploaded: the bundle is the brand's app.
+      - name: 🎯 Check the package name in the bundle
+        run: |
+          set -euo pipefail
+          aab="$(ls build/app/outputs/bundle/${FLAVOR}Release/*.aab | head -n1)"
+          unzip -p "$aab" base/manifest/AndroidManifest.xml > "$RUNNER_TEMP/manifest.pb"
+          if ! grep -aqF "$PACKAGE_NAME" "$RUNNER_TEMP/manifest.pb"; then
+            echo "::error::$aab is not $PACKAGE_NAME."
+            exit 1
+          fi
+          echo "$aab is $PACKAGE_NAME"
 
       - name: ⬆️ Upload AAB artifact
         uses: actions/upload-artifact@v4

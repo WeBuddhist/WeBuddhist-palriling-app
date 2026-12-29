@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/l10n/generated/app_localizations.dart';
 import 'package:flutter_pecha/features/practice/data/models/routine_model.dart';
+import 'package:flutter_pecha/core/storage/storage_service.dart';
+import 'package:flutter_pecha/features/practice/presentation/providers/daily_check_provider.dart';
+import 'package:flutter_pecha/features/practice/presentation/widgets/daily_check.dart';
 import 'package:flutter_pecha/features/practice/presentation/widgets/routine_filled_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -9,7 +13,20 @@ import 'package:flutter_test/flutter_test.dart';
 RoutineItem _item(String title) =>
     RoutineItem(id: title, title: title, type: RoutineItemType.series);
 
+class _EmptyStorage implements StorageService {
+  @override
+  Future<T?> get<T>(String key) async => null;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 Widget _app(RoutineData data) => ProviderScope(
+  overrides: [
+    dailyCheckProvider.overrideWith(
+      (ref) => DailyCheckNotifier(_EmptyStorage(), userId: 'u1'),
+    ),
+  ],
   child: MaterialApp(
     locale: const Locale('en'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -40,6 +57,18 @@ void main() {
 
     expect(find.text('Morning chants +2 more'), findsOneWidget);
     expect(find.text('Evening practice'), findsOneWidget);
+  });
+
+  testWidgets('practices can be ticked off only where the brand has it', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(data));
+    await tester.pumpAndSettle();
+
+    final shown = Brand.featureDailyCheck ? findsOneWidget : findsNothing;
+    expect(find.byType(DailyCheckSummary), shown);
+    // Only the evening block, with its one practice, is open.
+    expect(find.byType(DailyCheckRow), shown);
   });
 
   testWidgets('expand all hides the default title but keeps real titles', (

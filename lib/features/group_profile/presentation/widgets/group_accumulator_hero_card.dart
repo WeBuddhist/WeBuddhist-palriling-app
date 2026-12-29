@@ -142,7 +142,9 @@ class GroupAccumulatorHeroCard extends StatelessWidget {
                     backgroundColor: isDark
                         ? AppColors.cardBorderDark
                         : progressTrackColor,
-                    color: AppColors.primary,
+                    color: isDark
+                        ? AppColors.darkAccent
+                        : AppColors.primary,
                   ),
                 ),
                 if (showJoinButton) ...[

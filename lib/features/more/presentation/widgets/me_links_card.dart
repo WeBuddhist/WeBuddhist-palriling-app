@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/config/router/app_routes.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
+import 'package:flutter_pecha/features/aspirations/presentation/aspirations_screen.dart';
 import 'package:flutter_pecha/features/connect/presentation/screens/my_groups_screen.dart';
 import 'package:flutter_pecha/features/more/domain/entities/user_stats.dart';
 import 'package:flutter_pecha/features/more/presentation/utils/me_analytics.dart';
@@ -66,6 +67,29 @@ class MeLinksCard extends ConsumerWidget {
                 trackTap(MeItem.bookmarks);
                 await context.pushNamed('bookmarks');
                 onListClosed?.call();
+              },
+            ),
+          if (Brand.featureAspirations)
+            MeRow(
+              label: l10n.aspirations_title,
+              onTap: () {
+                trackTap(MeItem.aspirations);
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    settings: const RouteSettings(name: 'aspirations'),
+                    builder: (_) => const AspirationsScreen(),
+                  ),
+                );
+              },
+            ),
+          if (Brand.featureSpaces && Brand.spaceId != '')
+            MeRow(
+              label: l10n.community_about(Brand.appName),
+              onTap: () {
+                trackTap(MeItem.community);
+                context.push(
+                  AppRoutes.groupProfilePath(Brand.spaceId, source: 'me'),
+                );
               },
             ),
         ],

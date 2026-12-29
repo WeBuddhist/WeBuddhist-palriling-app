@@ -22,9 +22,15 @@ class AppColors {
   static const Color primarySurface =
       Color(Brand.colorPrimarySurface); // 95% white
 
-  /// Unread count pill and unread dot for chats. Logo red in both themes.
+  /// The main colour on dark backgrounds, where a deep brand colour can't be
+  /// seen: [darkPrimary] for fills, links and selected items, [darkAccent]
+  /// for progress bars, dots and small icons.
+  static const Color darkPrimary = Color(Brand.colorDarkPrimary);
+  static const Color darkAccent = Color(Brand.colorDarkAccent);
+
+  /// Unread count pill and unread dot for chats.
   static const Color unreadBadge = primary;
-  static const Color unreadBadgeDark = primary;
+  static const Color unreadBadgeDark = darkAccent;
 
   // ============ Legacy gold (AI + onboarding only) ============
   /// Previous gold primary — kept so AI / onboarding stay visually unchanged
@@ -112,8 +118,9 @@ class AppColors {
   static const Color blueDark = Color(0xFF8CB5F8); // Dark mode
   static const Color brandblue = Color(0xFF3382FD);
 
-  /// My Practices card: deep plum (Figma `buttons/active-secondary`).
-  static const Color myPracticesBackground = Color(0xFF4D183B);
+  /// My Practices card: deep plum for WeBuddhist (Figma
+  /// `buttons/active-secondary`); each brand sets its own.
+  static const Color myPracticesBackground = Color(Brand.colorPracticeCard);
 
   // ============ Semantic Colors (for compatibility) ============
   static const Color onPrimary = Color(0xFFFFFFFF);

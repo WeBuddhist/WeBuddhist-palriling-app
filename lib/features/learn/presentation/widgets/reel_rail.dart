@@ -46,7 +46,7 @@ class ReelRail extends StatelessWidget {
           semanticLabel: l10n.learn_like,
           selected: liked,
           icon: liked ? AppAssets.heartFill : AppAssets.heart,
-          iconColor: liked ? AppColors.primary : Colors.white,
+          iconColor: liked ? AppColors.darkAccent : Colors.white,
           label: reelCount(context, reel.counts.likes),
           onTap: onLike,
         ),

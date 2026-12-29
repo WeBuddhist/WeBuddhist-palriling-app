@@ -1,6 +1,6 @@
 name: 🚀 Release
 
-# One app (org.pecha.app, flavor prod), two ways out:
+# One app (the brand set in BRAND below, flavor prod), two ways out:
 #
 #   push to main      -> TESTING server -> TestFlight + Play internal track
 #                                          + web app (preview.webuddhist.com)
@@ -8,6 +8,9 @@ name: 🚀 Release
 #                                          automatically once approved)
 #                                          + Play production (100%)
 #                                          + GitHub Release on that tag
+#
+# A community app goes to Google Play only: the iOS project and the web app's
+# site are WeBuddhist's, so their jobs run for the webuddhist brand alone.
 #
 # The tag is pushed by hand once the testing build passes. It must be an
 # annotated tag on the commit CI built for testing; its message becomes the
@@ -31,12 +34,17 @@ concurrency:
 permissions:
   contents: write             # bump commit on main + GitHub Release
 
+env:
+  BRAND: palriling             # the folder in brand/ this repo releases
+
 jobs:
   prepare:
     name: 🔖 Prepare
     if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     outputs:
+      brand:         ${{ steps.brand.outputs.brand }}
+      app_name:      ${{ steps.brand.outputs.APP_NAME }}
       mode:          ${{ steps.mode.outputs.mode }}
       server:        ${{ steps.mode.outputs.server }}
       play_track:    ${{ steps.mode.outputs.play_track }}
@@ -50,6 +58,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # Before the version bump, so a wrong brand stops here.
+      - name: 🎨 Check the brand
+        id: brand
+        run: |
+          set -euo pipefail
+          settings="$(bash ci/scripts/read_brand.sh "$BRAND")"
+          { echo "brand=$BRAND"; printf '%s\n' "$settings"; } | tee -a "$GITHUB_OUTPUT"
 
       - name: 🧭 Testing build or release?
         id: mode
@@ -174,12 +190,20 @@ jobs:
           REF:           ${{ steps.testing.outputs.ref || steps.release.outputs.ref }}
           VERSION_NAME:  ${{ steps.testing.outputs.version_name || steps.release.outputs.version_name }}
           BUILD_NUMBER:  ${{ steps.build_number.outputs.build_number }}
+          APP_NAME:      ${{ steps.brand.outputs.APP_NAME }}
         run: |
+          if [ "$BRAND" = "webuddhist" ]; then
+            testing_goes="TestFlight and the Play internal track"
+            release_goes="App Store review (released automatically once approved) and to Play production at 100%"
+          else
+            testing_goes="the Play internal track"
+            release_goes="Play production at 100%"
+          fi
           {
             if [ "$MODE" = "testing" ]; then
-              echo "### Testing build $VERSION_NAME ($BUILD_NUMBER) — testing server"
+              echo "### $APP_NAME testing build $VERSION_NAME ($BUILD_NUMBER) — testing server"
               echo
-              echo "Goes to TestFlight and the Play internal track. When testing passes, release it with:"
+              echo "Goes to $testing_goes. When testing passes, release it with:"
               echo
               echo '```'
               echo "git fetch origin"
@@ -187,9 +211,9 @@ jobs:
               echo "git push origin v$VERSION_NAME"
               echo '```'
             else
-              echo "### Release $VERSION_NAME ($BUILD_NUMBER) — prod server"
+              echo "### $APP_NAME release $VERSION_NAME ($BUILD_NUMBER) — prod server"
               echo
-              echo "Commit \`${REF:0:7}\` goes to App Store review (released automatically once approved) and to Play production at 100%."
+              echo "Commit \`${REF:0:7}\` goes to $release_goes."
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -197,6 +221,7 @@ jobs:
     needs: prepare
     uses: ./.github/workflows/build-android.yml
     with:
+      brand:           ${{ needs.prepare.outputs.brand }}
       server:          ${{ needs.prepare.outputs.server }}
       ref:             ${{ needs.prepare.outputs.ref }}
       version_name:    ${{ needs.prepare.outputs.version_name }}
@@ -207,8 +232,11 @@ jobs:
       upload_to_store: true
     secrets: inherit
 
+  # WeBuddhist only: the Xcode project's bundle ID, signing and Firebase file
+  # are org.pecha.app's. The two App Store jobs below are skipped with it.
   ios:
     needs: prepare
+    if: ${{ needs.prepare.outputs.brand == 'webuddhist' }}
     uses: ./.github/workflows/build-ios.yml
     with:
       server:          ${{ needs.prepare.outputs.server }}
@@ -223,7 +251,7 @@ jobs:
   # server. Never on a release tag, so the web app never talks to prod.
   web:
     needs: prepare
-    if: ${{ needs.prepare.outputs.mode == 'testing' }}
+    if: ${{ needs.prepare.outputs.mode == 'testing' && needs.prepare.outputs.brand == 'webuddhist' }}
     uses: ./.github/workflows/web-preview.yml
     with:
       ref: ${{ needs.prepare.outputs.ref }}
@@ -308,7 +336,12 @@ jobs:
   github_release:
     name: 📦 GitHub Release
     needs: [ prepare, android, ios ]
-    if: ${{ needs.prepare.outputs.mode == 'release' }}
+    # Runs without an iOS build when the brand has none, but not after a failed one.
+    if: >-
+      ${{ !cancelled()
+      && needs.prepare.outputs.mode == 'release'
+      && needs.android.result == 'success'
+      && (needs.ios.result == 'success' || needs.ios.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - name: ⬇️ Download build artifacts
@@ -321,7 +354,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: WeBuddhist ${{ github.ref_name }}
+          name: ${{ needs.prepare.outputs.app_name }} ${{ github.ref_name }}
           body: ${{ needs.prepare.outputs.release_notes }}
           generate_release_notes: true
           files: |

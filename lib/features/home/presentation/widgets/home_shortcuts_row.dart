@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
 import 'package:flutter_pecha/core/extensions/context_ext.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
+import 'package:flutter_pecha/features/home/presentation/screens/community_events_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/all_plans_screen.dart';
 import 'package:flutter_pecha/features/practice/presentation/screens/all_recitations_screen.dart';
 import 'package:flutter_pecha/shared/utils/helper_functions.dart';
@@ -19,9 +22,10 @@ class HomeShortcutsRow extends ConsumerWidget {
       Brand.featurePlans ||
       Brand.featurePractice ||
       Brand.featureMala ||
-      Brand.featureTimer;
+      Brand.featureTimer ||
+      Brand.featureEvents;
 
-  static const _slotCount = 4;
+  static const _minSlotCount = 4;
   static const _horizontalPadding = 12.0;
   static const _itemSpacing = 16.0;
   static const _borderRadius = 16.0;
@@ -46,6 +50,15 @@ class HomeShortcutsRow extends ConsumerWidget {
       MaterialPageRoute(
         settings: const RouteSettings(name: 'all-recitations'),
         builder: (_) => const AllRecitationsScreen(),
+      ),
+    );
+  }
+
+  void _onEventsTap(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: 'community-events'),
+        builder: (_) => const CommunityEventsScreen(),
       ),
     );
   }
@@ -83,15 +96,25 @@ class HomeShortcutsRow extends ConsumerWidget {
           label: l10n.home_timer,
           onTap: onTimerTap,
         ),
+      if (Brand.featureEvents)
+        _HomeShortcutItem(
+          icon: AppAssets.calendarDots,
+          label: l10n.connect_tab_events,
+          onTap: () => _onEventsTap(context),
+        ),
     ];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
-      // Always four slots, so tiles keep their size when the brand has some
+      // At least four slots, so tiles keep their size when the brand has some
       // features off; the empty slots go at the end.
       child: Row(
         children: [
-          for (var index = 0; index < _slotCount; index++) ...[
+          for (
+            var index = 0;
+            index < math.max(_minSlotCount, shortcuts.length);
+            index++
+          ) ...[
             if (index > 0) const SizedBox(width: _itemSpacing),
             Expanded(
               child:

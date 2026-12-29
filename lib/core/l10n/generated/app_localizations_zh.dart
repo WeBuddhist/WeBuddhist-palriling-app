@@ -5950,6 +5950,76 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboarding_event_over => '此活動已結束。';
+
+  @override
+  String get events_upcoming => '即將舉行';
+
+  @override
+  String get events_past => '過往活動';
+
+  @override
+  String get events_past_empty => '沒有過往活動';
+
+  @override
+  String community_about(String name) {
+    return '關於$name';
+  }
+
+  @override
+  String daily_check_today(int done, int total) {
+    return '今日已完成 $done／$total';
+  }
+
+  @override
+  String get daily_check_mark => '標記為已完成';
+
+  @override
+  String get daily_check_unmark => '標記為未完成';
+
+  @override
+  String get daily_check_history => '修持紀錄';
+
+  @override
+  String get daily_check_days => '修持天數';
+
+  @override
+  String get daily_check_full_days => '全部完成的天數';
+
+  @override
+  String get daily_check_total => '完成的修持';
+
+  @override
+  String get daily_check_note => '僅儲存在此手機上';
+
+  @override
+  String get aspirations_title => '發願';
+
+  @override
+  String get aspirations_note => '只有您能看到。內容僅儲存在此手機上。';
+
+  @override
+  String get aspirations_empty => '尚無發願';
+
+  @override
+  String get aspirations_new => '新增發願';
+
+  @override
+  String get aspirations_edit => '編輯發願';
+
+  @override
+  String get aspirations_hint => '寫下您的發願';
+
+  @override
+  String get aspirations_fulfilled => '已圓滿';
+
+  @override
+  String get aspirations_mark => '標記為已圓滿';
+
+  @override
+  String get aspirations_unmark => '標記為未圓滿';
+
+  @override
+  String get aspirations_delete_confirm => '刪除此發願？';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -11772,4 +11842,74 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get onboarding_event_over => '此活动已结束。';
+
+  @override
+  String get events_upcoming => '即将举行';
+
+  @override
+  String get events_past => '过往活动';
+
+  @override
+  String get events_past_empty => '没有过往活动';
+
+  @override
+  String community_about(String name) {
+    return '关于$name';
+  }
+
+  @override
+  String daily_check_today(int done, int total) {
+    return '今日已完成 $done／$total';
+  }
+
+  @override
+  String get daily_check_mark => '标记为已完成';
+
+  @override
+  String get daily_check_unmark => '标记为未完成';
+
+  @override
+  String get daily_check_history => '修持记录';
+
+  @override
+  String get daily_check_days => '修持天数';
+
+  @override
+  String get daily_check_full_days => '全部完成的天数';
+
+  @override
+  String get daily_check_total => '完成的修持';
+
+  @override
+  String get daily_check_note => '仅保存在此手机上';
+
+  @override
+  String get aspirations_title => '发愿';
+
+  @override
+  String get aspirations_note => '只有您能看到。内容仅保存在此手机上。';
+
+  @override
+  String get aspirations_empty => '尚无发愿';
+
+  @override
+  String get aspirations_new => '新增发愿';
+
+  @override
+  String get aspirations_edit => '编辑发愿';
+
+  @override
+  String get aspirations_hint => '写下您的发愿';
+
+  @override
+  String get aspirations_fulfilled => '已圆满';
+
+  @override
+  String get aspirations_mark => '标记为已圆满';
+
+  @override
+  String get aspirations_unmark => '标记为未圆满';
+
+  @override
+  String get aspirations_delete_confirm => '删除此发愿？';
 }

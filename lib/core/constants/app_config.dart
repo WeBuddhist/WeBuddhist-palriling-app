@@ -14,7 +14,7 @@ class AppConfig {
   static const String appStoreUrl =
       'https://apps.apple.com/app/webuddhist/id6745810914';
   static const String playStoreUrl =
-      'https://play.google.com/store/apps/details?id=org.pecha.app';
+      'https://play.google.com/store/apps/details?id=${Brand.packageName}';
 
   // Font configuration
   static const String englishSystemFont = Brand.fontUi;

@@ -3711,5 +3711,106 @@
   "onboarding_event_over": "This event has ended.",
   "@onboarding_event_over": {
     "description": "Onboarding: message when the event someone tapped, or came for from a link, is over."
+  },
+  "events_upcoming": "Upcoming",
+  "@events_upcoming": {
+    "description": "Events page: tab of events that have not ended."
+  },
+  "events_past": "Past",
+  "@events_past": {
+    "description": "Events page: tab of events that have ended."
+  },
+  "events_past_empty": "No past events",
+  "@events_past_empty": {
+    "description": "Events page: the Past tab when it has none."
+  },
+  "community_about": "About {name}",
+  "@community_about": {
+    "description": "Me page: row opening the community's own page. {name} is the community's name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "daily_check_today": "Today: {done} of {total} done",
+  "@daily_check_today": {
+    "description": "My practices: how many of today's practices are ticked off.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "daily_check_mark": "Mark as done",
+  "@daily_check_mark": {
+    "description": "My practices: ticks off one practice for today."
+  },
+  "daily_check_unmark": "Mark as not done",
+  "@daily_check_unmark": {
+    "description": "My practices: removes today's tick from one practice."
+  },
+  "daily_check_history": "Practice history",
+  "@daily_check_history": {
+    "description": "Title of the page with the days the user ticked off practices."
+  },
+  "daily_check_days": "Days practised",
+  "@daily_check_days": {
+    "description": "Practice history: number of days with at least one practice ticked off."
+  },
+  "daily_check_full_days": "Days with everything done",
+  "@daily_check_full_days": {
+    "description": "Practice history: number of days with every practice ticked off."
+  },
+  "daily_check_total": "Practices done",
+  "@daily_check_total": {
+    "description": "Practice history: number of practices ticked off over all days."
+  },
+  "daily_check_note": "Kept on this phone only",
+  "@daily_check_note": {
+    "description": "Practice history: where the ticks are stored."
+  },
+  "aspirations_title": "Aspirations",
+  "@aspirations_title": {
+    "description": "Buddhist aspirations (wishes) the user writes for themselves. Row on Me and page title."
+  },
+  "aspirations_note": "Only you can see these. They are kept on this phone.",
+  "@aspirations_note": {
+    "description": "Aspirations page: privacy note."
+  },
+  "aspirations_empty": "No aspirations yet",
+  "@aspirations_empty": {
+    "description": "Aspirations page when none are written."
+  },
+  "aspirations_new": "New aspiration",
+  "@aspirations_new": {
+    "description": "Button and title for writing an aspiration."
+  },
+  "aspirations_edit": "Edit aspiration",
+  "@aspirations_edit": {
+    "description": "Title for changing an aspiration."
+  },
+  "aspirations_hint": "Write your aspiration",
+  "@aspirations_hint": {
+    "description": "Hint in the text field for an aspiration."
+  },
+  "aspirations_fulfilled": "Fulfilled",
+  "@aspirations_fulfilled": {
+    "description": "Heading over aspirations marked as fulfilled."
+  },
+  "aspirations_mark": "Mark as fulfilled",
+  "@aspirations_mark": {
+    "description": "Marks an aspiration as fulfilled."
+  },
+  "aspirations_unmark": "Mark as not fulfilled",
+  "@aspirations_unmark": {
+    "description": "Removes the fulfilled mark from an aspiration."
+  },
+  "aspirations_delete_confirm": "Delete this aspiration?",
+  "@aspirations_delete_confirm": {
+    "description": "Question before an aspiration is deleted for good."
   }
 }

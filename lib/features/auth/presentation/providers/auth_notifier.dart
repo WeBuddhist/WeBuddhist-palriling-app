@@ -1329,6 +1329,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
   /// Completely clear all user data (account deletion or privacy reset).
   Future<void> clearAllUserData() async {
     try {
+      // Kept on this device only, so nothing else deletes them.
+      final userId = ref.read(userProvider).user?.id;
+      if (userId != null) {
+        final storage = ref.read(localStorageServiceProvider);
+        await storage.remove(StorageKeys.aspirationsFor(userId));
+        await storage.remove(StorageKeys.dailyCheckFor(userId));
+      }
       await ref.read(userProvider.notifier).clearUser();
 
       final onboardingRepo = ref.read(onboardingRepositoryProvider);

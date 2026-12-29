@@ -1,3 +1,4 @@
+import 'package:flutter_pecha/core/brand/brand.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_pecha/core/theme/app_colors.dart';
 
@@ -50,7 +51,7 @@ class NotificationChannels {
   static const String pushDefaultId = 'push_default_v2';
   static const String pushDefaultName = 'General Notifications';
   static const String pushDefaultDescription =
-      'Announcements and updates from WeBuddhist';
+      'Announcements and updates from ${Brand.appName}';
 
   /// Android channel for remote (FCM) notifications. Referenced from
   /// AndroidManifest as `default_notification_channel_id` so background /

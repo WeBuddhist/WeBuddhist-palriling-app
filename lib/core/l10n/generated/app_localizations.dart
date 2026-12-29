@@ -10764,6 +10764,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This event has ended.'**
   String get onboarding_event_over;
+
+  /// Events page: tab of events that have not ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get events_upcoming;
+
+  /// Events page: tab of events that have ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get events_past;
+
+  /// Events page: the Past tab when it has none.
+  ///
+  /// In en, this message translates to:
+  /// **'No past events'**
+  String get events_past_empty;
+
+  /// Me page: row opening the community's own page. {name} is the community's name.
+  ///
+  /// In en, this message translates to:
+  /// **'About {name}'**
+  String community_about(String name);
+
+  /// My practices: how many of today's practices are ticked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {done} of {total} done'**
+  String daily_check_today(int done, int total);
+
+  /// My practices: ticks off one practice for today.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get daily_check_mark;
+
+  /// My practices: removes today's tick from one practice.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done'**
+  String get daily_check_unmark;
+
+  /// Title of the page with the days the user ticked off practices.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice history'**
+  String get daily_check_history;
+
+  /// Practice history: number of days with at least one practice ticked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Days practised'**
+  String get daily_check_days;
+
+  /// Practice history: number of days with every practice ticked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with everything done'**
+  String get daily_check_full_days;
+
+  /// Practice history: number of practices ticked off over all days.
+  ///
+  /// In en, this message translates to:
+  /// **'Practices done'**
+  String get daily_check_total;
+
+  /// Practice history: where the ticks are stored.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this phone only'**
+  String get daily_check_note;
+
+  /// Buddhist aspirations (wishes) the user writes for themselves. Row on Me and page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Aspirations'**
+  String get aspirations_title;
+
+  /// Aspirations page: privacy note.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see these. They are kept on this phone.'**
+  String get aspirations_note;
+
+  /// Aspirations page when none are written.
+  ///
+  /// In en, this message translates to:
+  /// **'No aspirations yet'**
+  String get aspirations_empty;
+
+  /// Button and title for writing an aspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'New aspiration'**
+  String get aspirations_new;
+
+  /// Title for changing an aspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit aspiration'**
+  String get aspirations_edit;
+
+  /// Hint in the text field for an aspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your aspiration'**
+  String get aspirations_hint;
+
+  /// Heading over aspirations marked as fulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Fulfilled'**
+  String get aspirations_fulfilled;
+
+  /// Marks an aspiration as fulfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as fulfilled'**
+  String get aspirations_mark;
+
+  /// Removes the fulfilled mark from an aspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not fulfilled'**
+  String get aspirations_unmark;
+
+  /// Question before an aspiration is deleted for good.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this aspiration?'**
+  String get aspirations_delete_confirm;
 }
 
 class _AppLocalizationsDelegate

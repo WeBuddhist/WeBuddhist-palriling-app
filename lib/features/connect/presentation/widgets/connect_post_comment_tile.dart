@@ -279,8 +279,8 @@ class _CommentText extends StatelessWidget {
         children: [
           TextSpan(
             text: mention,
-            style: const TextStyle(
-              color: AppColors.primaryDark,
+            style: TextStyle(
+              color: isDark ? AppColors.darkPrimary : AppColors.primaryDark,
               fontWeight: FontWeight.w600,
             ),
             recognizer: TapGestureRecognizer(),

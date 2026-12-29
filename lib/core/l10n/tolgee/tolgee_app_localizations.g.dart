@@ -12392,4 +12392,157 @@ class TolgeeAppLocalizations extends AppLocalizations {
     'onboarding_event_over',
     () => _fallback.onboarding_event_over,
   );
+
+  @override
+  String get events_upcoming => TolgeeBridge.get(
+    localeName,
+    'events_upcoming',
+    () => _fallback.events_upcoming,
+  );
+
+  @override
+  String get events_past =>
+      TolgeeBridge.get(localeName, 'events_past', () => _fallback.events_past);
+
+  @override
+  String get events_past_empty => TolgeeBridge.get(
+    localeName,
+    'events_past_empty',
+    () => _fallback.events_past_empty,
+  );
+
+  @override
+  String community_about(String name) => TolgeeBridge.format(
+    localeName,
+    'community_about',
+    <String, Object>{'name': name},
+    () => _fallback.community_about(name),
+  );
+
+  @override
+  String daily_check_today(int done, int total) => TolgeeBridge.format(
+    localeName,
+    'daily_check_today',
+    <String, Object>{'done': done, 'total': total},
+    () => _fallback.daily_check_today(done, total),
+  );
+
+  @override
+  String get daily_check_mark => TolgeeBridge.get(
+    localeName,
+    'daily_check_mark',
+    () => _fallback.daily_check_mark,
+  );
+
+  @override
+  String get daily_check_unmark => TolgeeBridge.get(
+    localeName,
+    'daily_check_unmark',
+    () => _fallback.daily_check_unmark,
+  );
+
+  @override
+  String get daily_check_history => TolgeeBridge.get(
+    localeName,
+    'daily_check_history',
+    () => _fallback.daily_check_history,
+  );
+
+  @override
+  String get daily_check_days => TolgeeBridge.get(
+    localeName,
+    'daily_check_days',
+    () => _fallback.daily_check_days,
+  );
+
+  @override
+  String get daily_check_full_days => TolgeeBridge.get(
+    localeName,
+    'daily_check_full_days',
+    () => _fallback.daily_check_full_days,
+  );
+
+  @override
+  String get daily_check_total => TolgeeBridge.get(
+    localeName,
+    'daily_check_total',
+    () => _fallback.daily_check_total,
+  );
+
+  @override
+  String get daily_check_note => TolgeeBridge.get(
+    localeName,
+    'daily_check_note',
+    () => _fallback.daily_check_note,
+  );
+
+  @override
+  String get aspirations_title => TolgeeBridge.get(
+    localeName,
+    'aspirations_title',
+    () => _fallback.aspirations_title,
+  );
+
+  @override
+  String get aspirations_note => TolgeeBridge.get(
+    localeName,
+    'aspirations_note',
+    () => _fallback.aspirations_note,
+  );
+
+  @override
+  String get aspirations_empty => TolgeeBridge.get(
+    localeName,
+    'aspirations_empty',
+    () => _fallback.aspirations_empty,
+  );
+
+  @override
+  String get aspirations_new => TolgeeBridge.get(
+    localeName,
+    'aspirations_new',
+    () => _fallback.aspirations_new,
+  );
+
+  @override
+  String get aspirations_edit => TolgeeBridge.get(
+    localeName,
+    'aspirations_edit',
+    () => _fallback.aspirations_edit,
+  );
+
+  @override
+  String get aspirations_hint => TolgeeBridge.get(
+    localeName,
+    'aspirations_hint',
+    () => _fallback.aspirations_hint,
+  );
+
+  @override
+  String get aspirations_fulfilled => TolgeeBridge.get(
+    localeName,
+    'aspirations_fulfilled',
+    () => _fallback.aspirations_fulfilled,
+  );
+
+  @override
+  String get aspirations_mark => TolgeeBridge.get(
+    localeName,
+    'aspirations_mark',
+    () => _fallback.aspirations_mark,
+  );
+
+  @override
+  String get aspirations_unmark => TolgeeBridge.get(
+    localeName,
+    'aspirations_unmark',
+    () => _fallback.aspirations_unmark,
+  );
+
+  @override
+  String get aspirations_delete_confirm => TolgeeBridge.get(
+    localeName,
+    'aspirations_delete_confirm',
+    () => _fallback.aspirations_delete_confirm,
+  );
 }

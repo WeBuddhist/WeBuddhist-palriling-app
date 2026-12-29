@@ -485,7 +485,12 @@ class _AccumulationCard extends StatelessWidget {
                 height: 8,
                 child: Row(
                   children: [
-                    _Segment(flex: appFlex, color: AppColors.primary),
+                    _Segment(
+                      flex: appFlex,
+                      color: isDark
+                          ? AppColors.darkAccent
+                          : AppColors.primary,
+                    ),
                     _Segment(flex: inPersonFlex, color: AppColors.warning),
                     _Segment(flex: trackFlex, color: trackColor),
                   ],
@@ -498,7 +503,7 @@ class _AccumulationCard extends StatelessWidget {
               runSpacing: 4,
               children: [
                 _Legend(
-                  color: AppColors.primary,
+                  color: isDark ? AppColors.darkAccent : AppColors.primary,
                   label: l10n.group_event_in_person_legend_app,
                   value: numberFormat.format(app),
                   isDark: isDark,

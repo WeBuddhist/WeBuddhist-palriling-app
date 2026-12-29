@@ -2416,7 +2416,7 @@ class _AccumulationProgress extends StatelessWidget {
             backgroundColor: isDark
                 ? AppColors.cardBorderDark
                 : AppColors.grey300,
-            color: AppColors.primary,
+            color: isDark ? AppColors.darkAccent : AppColors.primary,
           ),
         ),
       ],

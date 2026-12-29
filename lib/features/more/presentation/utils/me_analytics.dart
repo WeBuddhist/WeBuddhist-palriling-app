@@ -21,7 +21,9 @@ enum MeItem {
   bookmarks,
   meditationTime,
   recitations,
-  findEvent;
+  findEvent,
+  aspirations,
+  community;
 
   String get key => switch (this) {
     MeItem.logIn => 'log_in',
@@ -39,6 +41,8 @@ enum MeItem {
     MeItem.meditationTime => 'meditation_time',
     MeItem.recitations => 'recitations',
     MeItem.findEvent => 'find_event',
+    MeItem.aspirations => 'aspirations',
+    MeItem.community => 'community',
   };
 }
 

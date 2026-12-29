@@ -814,7 +814,9 @@ class _ContentTile extends StatelessWidget {
                           backgroundColor: isDark
                               ? AppColors.cardBorderDark
                               : AppColors.grey100,
-                          color: AppColors.primary,
+                          color: isDark
+                              ? AppColors.darkAccent
+                              : AppColors.primary,
                         ),
                       ),
                     ] else if (subtitle != null) ...[

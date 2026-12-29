@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_pecha/core/brand/brand.dart';
+import 'package:flutter_pecha/features/practice/presentation/widgets/daily_check.dart';
 import 'package:flutter_pecha/core/config/locale/locale_notifier.dart';
 import 'package:flutter_pecha/core/config/router/app_routes.dart';
 import 'package:flutter_pecha/core/constants/app_assets.dart';
@@ -315,6 +317,8 @@ class _RoutineFilledStateState extends ConsumerState<RoutineFilledState> {
             child: Divider(height: 1),
           ),
         ],
+        if (Brand.featureDailyCheck)
+          DailyCheckSummary(routine: widget.routineData),
         if (_expandableBlocks.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -353,6 +357,7 @@ class _RoutineFilledStateState extends ConsumerState<RoutineFilledState> {
                 final block = widget.routineData.blocks[index];
                 return _RoutineBlockSection(
                   key: ValueKey(block.id),
+                  routine: widget.routineData,
                   block: block,
                   blockIndex: index,
                   expanded: _expandedBlockIds.contains(block.id),
@@ -451,6 +456,7 @@ class _EditButton extends StatelessWidget {
 }
 
 class _RoutineBlockSection extends ConsumerStatefulWidget {
+  final RoutineData routine;
   final RoutineBlock block;
   final int blockIndex;
   final bool expanded;
@@ -458,6 +464,7 @@ class _RoutineBlockSection extends ConsumerStatefulWidget {
 
   const _RoutineBlockSection({
     super.key,
+    required this.routine,
     required this.block,
     required this.blockIndex,
     required this.expanded,
@@ -481,6 +488,21 @@ class _RoutineBlockSectionState extends ConsumerState<_RoutineBlockSection> {
   void _toggleExpanded() {
     if (!_collapsible) return;
     widget.onToggleExpanded();
+  }
+
+  Widget _buildItem(RoutineItem item) {
+    final tile = RoutineSessionItemTile(
+      item: item,
+      blockIndex: widget.blockIndex,
+      blockTime: block.time,
+    );
+    if (!Brand.featureDailyCheck) return tile;
+    return DailyCheckRow(
+      routine: widget.routine,
+      block: block,
+      item: item,
+      child: tile,
+    );
   }
 
   @override
@@ -563,11 +585,7 @@ class _RoutineBlockSectionState extends ConsumerState<_RoutineBlockSection> {
                           padding: EdgeInsets.only(
                             bottom: i < block.items.length - 1 ? 8.0 : 0,
                           ),
-                          child: RoutineSessionItemTile(
-                            item: block.items[i],
-                            blockIndex: widget.blockIndex,
-                            blockTime: block.time,
-                          ),
+                          child: _buildItem(block.items[i]),
                         ),
                       ],
                     ],
