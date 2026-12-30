@@ -2,7 +2,7 @@ name: 🚀 Release
 
 # One app (the brand set in BRAND below, flavor prod), two ways out:
 #
-#   push to main      -> TESTING server -> TestFlight + Play internal track
+#   push to main      -> TESTING_SERVER -> TestFlight + Play internal track
 #                                          + web app (preview.webuddhist.com)
 #   push tag vX.Y.Z   -> PROD server    -> App Store review (released
 #                                          automatically once approved)
@@ -36,6 +36,11 @@ permissions:
 
 env:
   BRAND: palriling             # the folder in brand/ this repo releases
+  # The server a testing build talks to: staging (= testing) or prod. Prod here,
+  # because the testing server's data is regularly replaced with a copy of
+  # prod's, which deletes a community's space. The build still goes to the Play
+  # internal track only.
+  TESTING_SERVER: prod
 
 jobs:
   prepare:
@@ -80,7 +85,7 @@ jobs:
           else
             {
               echo "mode=testing"
-              echo "server=staging"
+              echo "server=$TESTING_SERVER"
               echo "play_track=internal"
               echo "environment="
             } >> "$GITHUB_OUTPUT"
@@ -201,7 +206,7 @@ jobs:
           fi
           {
             if [ "$MODE" = "testing" ]; then
-              echo "### $APP_NAME testing build $VERSION_NAME ($BUILD_NUMBER) — testing server"
+              echo "### $APP_NAME testing build $VERSION_NAME ($BUILD_NUMBER) — $TESTING_SERVER server"
               echo
               echo "Goes to $testing_goes. When testing passes, release it with:"
               echo
